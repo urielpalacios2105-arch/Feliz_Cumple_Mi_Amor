@@ -1,0 +1,462 @@
+:root {
+    --bg-color: #fdfaf6;
+    --primary-pink: #ff4d6d;
+    --secondary-pink: #ff758f;
+    --light-pink: #ffd6e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+}
+
+.hidden {
+    display: none;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, .3)),
+        url('../imagenes/fondo-suave.jpg') center/cover;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+    border-radius: 25px;
+}
+
+.gift-box {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift-box:hover {
+    transform: scale(1.05);
+}
+
+.box {
+    width: 140px;
+    height: 105px;
+    background: var(--primary-pink);
+    position: absolute;
+    bottom: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.lid {
+    width: 155px;
+    height: 38px;
+    background: var(--secondary-pink);
+    position: absolute;
+    top: 20px;
+    left: -10px;
+    transition: 1s;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+#typing-text {
+    font-size: clamp(2rem, 6vw, 4rem);
+    padding: 0 15px;
+}
+
+.subtitle {
+    font-size: clamp(14px, 3vw, 18px);
+    padding: 0 20px;
+}
+
+.gift-box.open .lid {
+    transform: translateY(-100px) rotate(-20deg);
+}
+
+#adventureBtn {
+    margin-top: 20px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 20px;
+    background: var(--primary-pink);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 18px rgba(255, 77, 109, 0.3);
+}
+
+.balloon-scene {
+    min-height: 100vh;
+    position: relative;
+    background: linear-gradient(var(--light-pink), #fff);
+    overflow: hidden;
+}
+
+.center-photo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.center-photo img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#adventureBtn {
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 18px rgba(255, 77, 109, 0.3);
+}
+
+#adventureBtn:hover {
+    transform: translateY(-3px);
+}
+
+.balloon {
+    position: absolute;
+    cursor: pointer;
+    transition: all 1s ease-in-out;
+}
+
+.balloon1 {
+    top: 15%;
+    left: 15%;
+}
+
+.balloon2 {
+    top: 15%;
+    right: 15%;
+}
+
+.balloon3 {
+    top: 55%;
+    left: 15%;
+}
+
+.balloon4 {
+    top: 55%;
+    right: 15%;
+}
+
+.balloon5 {
+    top: 75%;
+    right: 44%;
+}
+
+.balloon6 {
+    top: 5%;
+    right: 44%;
+}
+
+.balloon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: floatBalloon 3s infinite ease-in-out;
+    position: relative;
+}
+
+.balloon-circle {
+    font-size: 80px;
+    z-index: 2;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+}
+
+.balloon-string {
+    display: none;
+}
+
+.mini-letter {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 30px;
+    background: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 2px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    animation: letterSwing 2.5s infinite ease-in-out;
+    transform-origin: top center;
+}
+
+.mini-letter::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(135deg, transparent 48%, #f5f5f5 50%, transparent 52%),
+        linear-gradient(225deg, transparent 48%, #f5f5f5 50%, transparent 52%);
+}
+
+.letter-heart {
+    z-index: 4;
+    font-size: 12px;
+    color: #ff4d6d;
+}
+
+.balloon.active {
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 100;
+}
+
+.letter-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.letter-modal:not(.hidden) {
+    display: flex;
+}
+
+.letter-content {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.paper-message {
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 180px);
+    transform: translateY(-50%);
+    width: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    opacity: 0;
+    transition: all 0.5s ease;
+    -webkit-overflow-scrolling: touch;
+}
+
+.paper-message.show {
+    opacity: 1;
+}
+
+.dimmed {
+    filter: brightness(0.75);
+    opacity: 0.85;
+    transition: 0.5s;
+}
+
+.inside-photo {
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+    margin-top: 15px;
+
+    border: 3px solid #ff758f;
+
+    transition: transform 0.3s;
+}
+
+.inside-photo:hover {
+    transform: scale(1.1);
+}
+
+/* --- ANIMACIONES --- */
+@keyframes floatBalloon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes letterSwing {
+
+    0%,
+    100% {
+        transform: translateX(-50%) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(4deg);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero-content {
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        backdrop-filter: blur(4px);
+        border-radius: 25px;
+    }
+
+    .balloon-scene {
+        min-height: 100vh;
+        overflow-y: auto;
+        padding-bottom: 120px;
+    }
+
+    .center-photo {
+        top: 38%;
+    }
+
+    .center-photo img {
+        width: 180px;
+        height: 180px;
+        border-width: 5px;
+    }
+
+    .balloon-circle {
+        font-size: 55px;
+    }
+
+    .mini-letter {
+        width: 35px;
+        height: 24px;
+        top: 52px;
+    }
+
+    .letter-heart {
+        font-size: 10px;
+    }
+
+    .balloon1 {
+        top: 10%;
+        left: 8%;
+    }
+
+    .balloon2 {
+        top: 10%;
+        right: 8%;
+    }
+
+    .balloon3 {
+        top: 52%;
+        left: 3%;
+    }
+
+    .balloon4 {
+        top: 52%;
+        right: 3%;
+    }
+
+    .balloon5 {
+        top: 74%;
+        left: 18%;
+        right: auto;
+    }
+
+    .balloon6 {
+        top: 74%;
+        right: 18%;
+    }
+
+    .paper-message {
+        position: fixed;
+        left: 50%;
+        top: 72%;
+        transform: translate(-50%, -50%);
+
+        width: 88%;
+        max-width: 320px;
+        max-height: 240px;
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+
+        padding: 18px;
+        font-size: 14px;
+        line-height: 1.5;
+
+        border-radius: 18px;
+
+        z-index: 999;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .inside-photo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .balloon.active {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    #counter-display {
+        font-size: 14px !important;
+    }
+
+    #adventureBtn:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.paper-message::-webkit-scrollbar {
+    width: 6px;
+}
+
+.paper-message::-webkit-scrollbar-thumb {
+    background: #ff9db0;
+    border-radius: 10px;
+}
